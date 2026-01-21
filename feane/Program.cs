@@ -1,19 +1,22 @@
 using feane.Context;
+using feane.Helpers;
 using feane.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using System.Threading.Tasks;
 
 namespace feane
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddScoped<DbContextInitializer>();
 
             builder.Services.AddDbContext<AppDbContext>(option =>
             {
@@ -29,6 +32,10 @@ namespace feane
             }).AddEntityFrameworkStores<AppDbContext>().AddDefaultTokenProviders();
 
             var app = builder.Build();
+            var scope = app.Services.CreateScope();
+            var dbContextInitializer = scope.ServiceProvider.GetRequiredService<DbContextInitializer>();
+            await dbContextInitializer.Initialize();
+
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())

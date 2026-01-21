@@ -3,12 +3,14 @@ using feane.Context;
 using feane.Helpers;
 using feane.Models;
 using feane.ViewModel.FoodViewModel;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace feane.Areas.Admin.Controllers
 {
-    [Area("Admin")] 
+    [Area("Admin")]
+    [Authorize(Roles ="Admin")]
     public class FoodController : Controller
     {
         private readonly AppDbContext _context;

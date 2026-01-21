@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace feane.Controllers
 {
-    [Authorize(Roles ="Member")]
+    [Authorize(Roles ="Member,Admin")]
     public class HomeController : Controller
     {
        
