@@ -1,0 +1,41 @@
+﻿@using feane.ViewModel.FoodViewModel
+@model List<FoodGetVm>
+
+<table class="table">
+	<thead>
+		<a asp-action="Create" class="btn btn-success">Create</a>
+		<tr>
+			<th scope="col">Id</th>
+			<th scope="col">Title</th>
+			<th scope="col">Description</th>
+			<th scope="col">Image</th>
+			<th scope="col">Price</th>
+			<th scope="col">CategoryName</th>
+			<th scope="col">Actions</th>
+		</tr>
+	</thead>
+	<tbody>
+
+		@foreach (var burger in Model)
+		{
+
+			<tr>
+				<td>@burger.Id</td>
+				<td>@burger.Title</td>
+				<td>@burger.Description</td>
+				<td>
+					<img src="~/images/@burger.ImagePath" alt="">
+				</td>
+				<td>@burger.Price</td>
+				<td>@burger.CategoryName</td>
+				<td>
+					<a asp-action="Delete" asp-route-id="@burger.Id" class="btn btn-danger">Delete</a>
+					<a asp-action="Update" asp-route-id="@burger.Id" class="btn btn-warning">Update</a>
+
+				</td>
+			</tr>
+
+		}
+
+	</tbody>
+</table>
